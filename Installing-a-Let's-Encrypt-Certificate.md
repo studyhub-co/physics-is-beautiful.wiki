@@ -46,7 +46,7 @@ Go to /opt/certbot and then run the following.
 
     $ ./certbot-auto renew
 
-If you get a message saying, "Cert not due for renewal," then you do not need renew your certificate yet. However, if you want to renew it anyway, run the following. 
+If you get a message saying, "Cert not due for renewal," then you do not need to renew your certificate yet. However, if you want to renew it anyway, run the following. 
 
     $ ./certbot-auto renew --force-renew
 
