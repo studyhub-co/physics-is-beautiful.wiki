@@ -22,7 +22,7 @@ When given this prompt:
 > 
 > 2: Place files in webroot directory (webroot)
 
-Choose option 1.
+Choose option 1 (it works the cleanest).
 
 If it complains that port 80 is already being used (which it is), run the following.
 
@@ -39,3 +39,15 @@ Remember to start your server again if you stopped it using the following.
     $ sudo apachectl start
 
 ## Renew a certificate
+
+Go to /opt/certbot and then run the following.
+
+    $ ./certbot-auto renew
+
+If you get a message saying, "Cert not due for renewal," then you do not need renew your certificate yet. However, if you want to renew it anyway, run the following. 
+
+    $ ./certbot-auto renew --force-renew
+
+## Add certificate to Apache configuration file
+
+## Auto-renew certificate using Cron
