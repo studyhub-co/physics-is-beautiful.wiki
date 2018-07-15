@@ -115,3 +115,23 @@ Then, restart the server to apply your changes.
 If you get an error saying that the certificate file was not found, double-check that the path exists. Make sure you restart Apache as a superuser, or it may not be able to find the certificate.
 
 ## Auto-renew certificate using Cron
+
+Edit the root crontab using the following.
+
+    $ sudo su
+    $ crontab -e
+
+Add this line to the crontab file:
+
+    0 2 */15 * * /opt/certbot/certbot-auto renew --force-renew >/dev/null 2>&1
+
+This will run the renew script bi-weekly at 2:00 AM and discard any output. Namely, it will run at the following times:
+
+
+* 2018-07-30 02:00:00 UTC
+* 2018-08-15 02:00:00 UTC
+* 2018-08-30 02:00:00 UTC
+* 2018-09-15 02:00:00 UTC
+* 2018-09-30 02:00:00 UTC
+* ...
+
