@@ -67,7 +67,8 @@ There should be an existing `<VirtualHost *:80>` block. Replace it with the foll
     </VirtualHost>
 
 Now, we need to set up the HTTPS VirtualHost (on port 443). This should consist of the same code that was in the _original_ VirtualHost, but it will include SSLEngine. Add the following code below the VirtualHost that you just edited.
-<VirtualHost *:443>
+
+    <VirtualHost *:443>
 
     # These are the lines we are adding
 
