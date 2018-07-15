@@ -1,4 +1,4 @@
-First, connect to the server.
+First, connect to the server. On AWS we have an Amazon Linux 2 server with python 3.4 running Apache. 
 
 ## Make a new certificate
 
