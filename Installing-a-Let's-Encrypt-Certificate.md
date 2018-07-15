@@ -50,4 +50,65 @@ If you get a message saying, "Cert not due for renewal," then you do not need re
 
 ## Add certificate to Apache configuration file
 
+You will need to edit `/etc/httpd/conf.d/wsgi.conf`.
+
+There should be an existing `<VirtualHost *:80>` block. Replace it with the following. This redirects users from the HTTP version of the site to the HTTPS version.
+
+    <VirtualHost *:80>
+
+    ServerName physicsisbeautiful.com
+    ServerAlias www.physicsisbeautiful.com
+     
+    # Redirect people from http to https automatically
+    RewriteEngine On
+    RewriteCond %{SERVER_PORT} !^443$
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
+    
+    </VirtualHost>
+
+Now, we need to set up the HTTPS VirtualHost (on port 443). This should consist of the same code that was in the _original_ VirtualHost, but it will include SSLEngine. Add the following code below the VirtualHost that you just edited.
+<VirtualHost *:443>
+
+    # These are the lines we are adding
+
+    ServerName physicsisbeautiful.com
+    ServerAlias www.physicsisbeautiful.com
+
+    SSLEngine  on
+    SSLCertificateFile /etc/letsencrypt/live/physicsisbeautiful.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/physicsisbeautiful.com/privkey.pem
+
+    # The rest came from the original VirtualHost. Don't change any of it!
+
+    Alias /media/ /opt/python/current/app/media/
+    <Directory /opt/python/current/app/media/>
+    Order allow,deny
+    Allow from all
+    </Directory>
+    Alias /static/ /opt/python/current/app/collectedstatic/
+    <Directory /opt/python/current/app/collectedstatic/>
+    Order allow,deny
+    Allow from all
+    </Directory>
+
+
+    WSGIScriptAlias / /opt/python/current/app/pib/wsgi.py
+
+
+    <Directory /opt/python/current/app/>
+      Require all granted
+    </Directory>
+
+    WSGIDaemonProcess wsgi processes=1 threads=15 display-name=%{GROUP} \
+      python-path=/opt/python/current/app:/opt/python/run/venv/lib64/python3.4/site-packages:/opt/python/run/venv/lib/python3.4/site-packages user=wsgi group=wsgi \
+      home=/opt/python/current/app
+    WSGIProcessGroup wsgi
+    </VirtualHost>
+
+Then, restart the server to apply your changes.
+
+    $ sudo apachectl restart
+
+If you get an error saying that the certificate file was not found, double-check that the path exists. Make sure you restart Apache as a superuser, or it may not be able to find the certificate.
+
 ## Auto-renew certificate using Cron
