@@ -1,6 +1,6 @@
 First, connect to the server via SSH. On AWS we currently have an Amazon Linux 2 server with python 3.4 running Apache. 
 
-## Make a new certificate
+## Install Certbot
 
 If certbot is not installed, run the following.
 
@@ -11,7 +11,9 @@ If certbot is not installed, run the following.
 
 You may need to add `--no-bootstrap` to the previous command.
 
-Generate the certificate.
+## Make a new certificate
+
+Run the following.
 
     $ ./certbot-auto certonly
 
