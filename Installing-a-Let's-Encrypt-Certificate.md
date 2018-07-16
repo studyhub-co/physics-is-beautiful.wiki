@@ -36,7 +36,7 @@ If the certificate was generated successfully, you should see four `.pem` files 
 
     $ ls /etc/letsencrypt/live/physicsisbeautiful.com
 
-Remember to start your server again if you stopped it using the following.
+Remember to start your server again if you stopped it.
 
     $ sudo apachectl start
 
@@ -64,9 +64,11 @@ There should be an existing `<VirtualHost *:80>` block. Replace it with the foll
     # Redirect people from http to https automatically
     RewriteEngine On
     RewriteCond %{SERVER_PORT} !^443$
-    RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=302,L]
     
     </VirtualHost>
+
+If you want to decrease the page load time, you may change R=302 to R=301, but note that this will stay cached in a user's browser forever. 
 
 Now, we need to set up the HTTPS VirtualHost (on port 443). This should consist of the same code that was in the _original_ VirtualHost, but it will include SSLEngine. Add the following code below the VirtualHost that you just edited.
 
