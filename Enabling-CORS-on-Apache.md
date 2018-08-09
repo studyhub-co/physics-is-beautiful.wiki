@@ -8,4 +8,4 @@ Step 1: Add these lines to both VirtualHosts in `/etc/httpd/conf.d/wsgi.conf`.
 Step 2: Restart Apache
 
 
-    $ sudo apachectl restart
+    sudo apachectl restart
