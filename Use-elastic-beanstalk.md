@@ -3,6 +3,8 @@ Install `awscli` and `awsebcli`.
 
     brew install awscli && brew install awsebcli
 
+Run `eb init` and hit enter for everything (accept all the defaults).
+
 Edit `~/.aws/credentials` and add your security credentials in this format.
 
     [profilename]
